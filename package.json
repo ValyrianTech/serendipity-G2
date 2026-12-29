@@ -1,0 +1,27 @@
+{
+  "name": "serendipity-g2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Even Realities G2 companion app for the Valyrian Spellbook Serendipity API",
+  "engines": {
+    "node": "^20.0.0 || >=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5173 --strictPort",
+    "sim": "evenhub-simulator http://localhost:5173",
+    "qr": "evenhub qr --url http://localhost:5173",
+    "pack": "npm run build && evenhub pack app.json dist -o serendipity-g2.ehpk"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.16"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.3.1",
+    "@evenrealities/evenhub-simulator": "^0.9.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

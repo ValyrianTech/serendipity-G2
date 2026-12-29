@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0f0c" />
+    <title>Serendipity</title>
+    <link rel="icon" href="./icon.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="shell__head">
+        <img class="shell__icon" src="./icon.png" alt="" width="40" height="40" />
+        <div>
+          <h1>Serendipity</h1>
+          <p class="shell__sub">Even G2 companion</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <label class="field">
+          <span class="field__label">Message</span>
+          <textarea
+            id="message"
+            class="field__input field__input--area"
+            rows="4"
+            placeholder="Ask Serendipity something..."
+          ></textarea>
+        </label>
+        <button id="send" class="button" type="button">Queue message</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card card--muted">
+        <h2>Connection</h2>
+        <label class="field">
+          <span class="field__label">Queue bridge URL</span>
+          <input
+            id="bridge-url"
+            class="field__input"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="http://192.168.0.124:5055"
+          />
+        </label>
+        <label class="field">
+          <span class="field__label">Agent</span>
+          <input
+            id="agent"
+            class="field__input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Serendipity"
+          />
+        </label>
+        <p class="hint">
+          The bridge origin must appear in <code>app.json</code> &rarr;
+          <code>permissions[].whitelist</code>.
+        </p>
+      </section>
+
+      <section class="card card--muted">
+        <h2>On the glasses</h2>
+        <dl class="keys">
+          <div><dt>Tap</dt><dd>Start / stop talking</dd></div>
+          <div><dt>Long press</dt><dd>Next page</dd></div>
+          <div><dt>Tap then long press</dt><dd>Menu</dd></div>
+        </dl>
+        <p class="hint">
+          After you stop talking the transcript appears on the glasses. Tap to send it.
+          Long press reaches the Discard page if the transcription is wrong.
+        </p>
+        <p class="hint">
+          Close the app from the menu's <strong>Close app</strong> item.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
